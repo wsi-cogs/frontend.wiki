@@ -1,6 +1,8 @@
 ## Libraries in use
 
-The frontend uses the following libraries heavily:
+This application was bootstrapped with [Create React App]; the [documentation](https://create-react-app.dev/docs/getting-started) has some useful basic information.
+
+The following libraries are used heavily:
 
 - [React]
 - [Redux]
@@ -59,6 +61,7 @@ Others are specific to this project:
 - If an HTTP request includes an `_axios` header, then the [interceptor that displays an error message on failure][`src/interceptors/errors.js`] is disabled for that request.
 
 [Axios]: https://github.com/axios/axios
+[Create React App]: https://create-react-app.dev/
 [immutability-helper]: https://github.com/kolodny/immutability-helper
 [React]: https://reactjs.org/
 [React Bootstrap]: https://react-bootstrap.github.io/
