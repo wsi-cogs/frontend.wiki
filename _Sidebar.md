@@ -1,1 +1,0 @@
-[Backend Wiki](https://github.com/wsi-cogs/backend/wiki)
