@@ -25,7 +25,7 @@ The entrypoint for the application is [`src/index.js`]. This file:
   - installs Axios interceptors to catch unhandled errors and cache/deduplicate in-flight network requests
   - fetches some basic data (e.g. the ID of the currently logged-in user) that the rest of the application uses
   - uses React Router to display other components depending on the path the user has navigated to (with an ugly special case to display a nicer error if a student tries to access the portal before they have been invited to the first rotation)
-- renders the `App` (and the `Provider` from React Redux) into the element with ID `root`
+- renders the `App` (and the `Provider` from React Redux) into the element with ID `root` (located in [`public/index.html`])
 
 [Axios]: https://github.com/axios/axios
 [immutability-helper]: https://github.com/kolodny/immutability-helper
@@ -37,3 +37,4 @@ The entrypoint for the application is [`src/index.js`]. This file:
 [Redux Thunk]: https://github.com/reduxjs/redux-thunk
 
 [`src/index.js`]: https://github.com/wsi-cogs/frontend/blob/master/src/index.js
+[`public/index.html`]: https://github.com/wsi-cogs/frontend/blob/master/src/index.js
