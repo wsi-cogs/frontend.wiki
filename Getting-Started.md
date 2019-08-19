@@ -27,6 +27,24 @@ The entrypoint for the application is [`src/index.js`]. This file:
   - uses React Router to display other components depending on the path the user has navigated to (with an ugly special case to display a nicer error if a student tries to access the portal before they have been invited to the first rotation)
 - renders the `App` (and the `Provider` from React Redux) into the element with ID `root` (located in [`public/index.html`])
 
+The rest of the frontend is roughly split up into six sections:
+
+- [`public/`] contains files that will be [included verbatim in the build](https://create-react-app.dev/docs/using-the-public-folder)
+- [`src/actions/`] contains Redux/Redux Thunk [action creators][action creator] that talk to the backend API
+- [`src/components/`] contains React components that aren't a stand-alone page
+- [`src/interceptors/`] contains two Axios interceptors:
+  - [`src/interceptors/cache.js`] caches in-flight network requests – since each component is (by and large) responsible for fetching its own data, many network requests can sometimes be made simultaneously to the same API endpoint; this interceptor ensures that if two requests are made simultaneously, only one network request will actually go over the wire (this may be a premature optimisation!)
+  - [`src/interceptors/errors.js`] shows a pop-up message whenever a network request fails, and redirects to the login page if the failure was authentication-related (though if the request included a header called `_axios`, this interceptor ignores it and does not show a popup)
+- [`src/pages/`] contains larger React components which will be rendered by React Router in [`src/index.js`]
+- [`src/reducers/`] contains the Redux [reducer] that updates the global [state] based on [actions][action] emitted by the functions in [`src/actions/`]
+
+plus a few other files:
+
+- [`src/config.js`] extracts data from environment variables into JavaScript variables (NB: these are [substituted automatically at build-time](https://create-react-app.dev/docs/adding-custom-environment-variables))
+- [`src/constants.js`] defines things like the names of roles, the programmes a project can relate to, what grades a report can have, etc.
+- [`src/header.js`] should really be in [`src/components/`], but isn't
+- [`src/index.css`] is nominally the CSS for [`src/index.js`], but is actually just a bunch of miscellaneous styles
+
 [Axios]: https://github.com/axios/axios
 [immutability-helper]: https://github.com/kolodny/immutability-helper
 [React]: https://reactjs.org/
@@ -36,5 +54,22 @@ The entrypoint for the application is [`src/index.js`]. This file:
 [Redux]: https://redux.js.org/
 [Redux Thunk]: https://github.com/reduxjs/redux-thunk
 
-[`src/index.js`]: https://github.com/wsi-cogs/frontend/blob/master/src/index.js
+[action]: https://redux.js.org/glossary#action
+[action creator]: https://redux.js.org/glossary#action-creator
+[reducer]: https://redux.js.org/glossary#reducer
+[state]: https://redux.js.org/glossary#state
+
+[`public/`]: https://github.com/wsi-cogs/frontend/tree/master/public
 [`public/index.html`]: https://github.com/wsi-cogs/frontend/blob/master/src/index.js
+[`src/actions/`]: https://github.com/wsi-cogs/frontend/tree/master/src/actions
+[`src/components/`]: https://github.com/wsi-cogs/frontend/tree/master/src/components
+[`src/interceptors/`]: https://github.com/wsi-cogs/frontend/tree/master/src/interceptors
+[`src/interceptors/cache.js`]: https://github.com/wsi-cogs/frontend/blob/master/src/interceptors/cache.js
+[`src/interceptors/errors.js`]: https://github.com/wsi-cogs/frontend/blob/master/src/interceptors/errors.js
+[`src/pages/`]: https://github.com/wsi-cogs/frontend/tree/master/src/pages
+[`src/reducers/`]: https://github.com/wsi-cogs/frontend/tree/master/src/reducers
+[`src/config.js`]: https://github.com/wsi-cogs/frontend/blob/master/src/config.js
+[`src/constants.js`]: https://github.com/wsi-cogs/frontend/blob/master/src/constants.js
+[`src/header.js`]: https://github.com/wsi-cogs/frontend/blob/master/src/header.js
+[`src/index.css`]: https://github.com/wsi-cogs/frontend/blob/master/src/index.css
+[`src/index.js`]: https://github.com/wsi-cogs/frontend/blob/master/src/index.js
