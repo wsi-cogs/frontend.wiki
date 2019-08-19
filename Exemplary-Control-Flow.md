@@ -101,9 +101,23 @@ Relevant files:
 
 ### Backend
 
+- The `/api/series` route and POST method [map to](https://github.com/wsi-cogs/backend/blob/9ad1216fe50db6a1c0bfda599973e87566d90ee3/cogs/routes/_setup.py#L36) the `cogs.routes.api.rotations.create` handler:
 
+  ```python
+  app.router.add_post('/api/series', api.rotations.create)
+  ```
 
-### Frontend (again)
+  so [that function](https://github.com/wsi-cogs/backend/blob/9ad1216fe50db6a1c0bfda599973e87566d90ee3/cogs/routes/api/rotations.py#L52) is invoked on the server.
+
+- The request handler retrieves the data describing the rotation from the request, checks that there is no existing rotation with this series and part, then:
+
+  - creates the rotation
+  - stores it in the database
+  - sends out emails announcing the rotation
+  - schedules the jobs necessary to change the rotation's state over time
+  - returns HTTP 201 ("Created")
+
+### Frontend
 
 - The POST request finishes, so the promise returned by `axios.post(...)` resolves, and the chained function is executed:
 
@@ -196,11 +210,33 @@ Relevant files:
 
 - `axios.get(...)` is executed, and a GET request is made to `/api/series/latest`.
 
-### Backend (again)
+### Backend
 
+- The `/api/series/latest` route and GET method [map to](https://github.com/wsi-cogs/backend/blob/9ad1216fe50db6a1c0bfda599973e87566d90ee3/cogs/routes/_setup.py#L39) the `cogs.routes.api.rotations.latest` handler:
 
+  ```python
+  app.router.add_get('/api/series/latest', api.rotations.latest)
+  ```
 
-### Frontend (again) (again)
+  so [that function](https://github.com/wsi-cogs/backend/blob/9ad1216fe50db6a1c0bfda599973e87566d90ee3/cogs/routes/api/rotations.py#L42) is invoked on the server.
+
+- `latest` just serves a (307 Temporary) redirect to the latest rotation:
+
+  ```python
+  db = request.app["db"]
+  latest = db.get_most_recent_group()
+  return HTTPTemporaryRedirect(f"/api/series/{latest.series}/{latest.part}")
+  ```
+
+  which [is handled](https://github.com/wsi-cogs/backend/blob/9ad1216fe50db6a1c0bfda599973e87566d90ee3/cogs/routes/_setup.py#L44) by [`cogs.routes.api.rotations.get`](https://github.com/wsi-cogs/backend/blob/9ad1216fe50db6a1c0bfda599973e87566d90ee3/cogs/routes/api/rotations.py#L23):
+
+  ```python
+  app.router.add_get('/api/series/{group_series}/{group_part}', api.rotations.get)
+  ```
+
+- `get` retrieves the specified (series/part) rotation from the database, and if the user is allowed to view the rotation (if they are staff or the rotation has been made visible to students), returns the serialised rotation.
+
+### Frontend
 
 - The GET request finishes, so the promise returned by `axios.get(...)` resolves, and the chained function is executed:
 
