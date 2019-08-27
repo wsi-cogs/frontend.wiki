@@ -10,6 +10,8 @@ The following libraries are used heavily:
 - [Redux Thunk]
 - [React Router] (but mostly only in one file)
 
+It will be helpful to install the [React DevTools] and the [Redux DevTools].
+
 Many other libraries are used as well (it's JavaScript, what do you expect?), but typically, either they're not critical to understanding how the application works or it's very obvious what they do. In particular:
 
 - [Axios] is a promise-based JavaScript HTTP client
@@ -69,6 +71,9 @@ Others are specific to this project:
 [React Router]: https://reacttraining.com/react-router/
 [Redux]: https://redux.js.org/
 [Redux Thunk]: https://github.com/reduxjs/redux-thunk
+
+[React DevTools]: https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi
+[Redux DevTools]: https://chrome.google.com/webstore/detail/redux-devtools/lmhkpmbekcpmknklioeibfkpmmfibljd
 
 [action]: https://redux.js.org/glossary#action
 [action creator]: https://redux.js.org/glossary#action-creator
