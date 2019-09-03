@@ -45,7 +45,7 @@ The rest of the frontend is roughly split up into six sections:
 plus a few other files:
 
 - [`src/config.js`] extracts data from environment variables into JavaScript variables (NB: these are [substituted automatically at build-time](https://create-react-app.dev/docs/adding-custom-environment-variables))
-- [`src/constants.js`] defines things like the names of roles, the programmes a project can relate to, what grades a report can have, etc.
+- [`src/constants.js`] defines things like the names of roles, the programmes a project can relate to, what grades a report can have, etc. (NB: these are mostly duplicated in the backend, and should be kept in sync if at all possible – see [#25](https://github.com/wsi-cogs/frontend/issues/25))
 - [`src/header.js`] should really be in [`src/components/`], but isn't
 - [`src/index.css`] is nominally the CSS for [`src/index.js`], but is actually just a bunch of miscellaneous styles
 
