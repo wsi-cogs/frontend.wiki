@@ -62,6 +62,7 @@ Others are specific to this project:
 - Action creators which return an action (as opposed to ones which return a thunk) have names which start with `request` or `receive` (or in one case `remove`), and are only called by other (async) actions.
 - If an HTTP request includes an `_axios` header, then the [interceptor that displays an error message on failure][`src/interceptors/errors.js`] is disabled for that request.
 - "Rotations" are usually referred to as "groups", for historical reasons. In newer code they are referred to as "rotations".
+- The visibility of a rotation (i.e. the `student_viewable` attribute, or the `view_projects_predeadline` role) refers to the projects within that rotation, not the rotation itself – the serialised rotation (series, part, deadlines, ...) is always visible to all users.
 
 [Axios]: https://github.com/axios/axios
 [Create React App]: https://create-react-app.dev/
