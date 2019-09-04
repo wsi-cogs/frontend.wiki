@@ -1,3 +1,5 @@
+See also the [backend Getting Started page](https://github.com/wsi-cogs/backend/wiki/Getting-Started).
+
 ## Libraries in use
 
 This application was bootstrapped with [Create React App]; the [documentation](https://create-react-app.dev/docs/getting-started) has some useful basic information.
