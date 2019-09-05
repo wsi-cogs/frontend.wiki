@@ -2,7 +2,7 @@ You might need to start using the system partway through a rotation. There are s
 
 Before you start:
 
-- Disable email sending in the config file (probably easiest to copy the Python debug SMTP server configuration from the `development` configuration, and update the config file to refer to `mailserver` instead of the real mail server).
+- Disable email sending in the config file – it's probably easiest to copy the Python debug SMTP server config from the `development` docker-compose configuration (that is, copy the `mailserver` stanza from `development/docker-compose.yaml` into `testing/docker-compose.yaml`), and update the backend config file to refer to the hostname `mailserver` instead of the real mail server.
 - Enable development mode – change `DEVELOPER=false` to `DEVELOPER=true` in the `frontend` section of `docker-compose.yaml`.
 - Recreate the database and uploads folders.
 
@@ -27,7 +27,7 @@ Afterwards, there is some cleanup required:
   - If there are jobs scheduled that should not run, you can just delete them from the database, and they will not be executed.
   - If there are jobs scheduled that should run at a different time (e.g. `grace_deadline` jobs), you _cannot_ just update the `next_run_time` column. The job which is serialised into the `job_state` column also contains details of when the job should be executed, and it's not clear what would happen if they got out of sync. It's probably easiest to shut down the backend (but keep Postgres running), connect APScheduler to Postgres in a Python REPL, and change the trigger for the job via APScheduler. (If you are very brave, you can modify the serialised job directly; use `pickletools.dis` to disassemble the pickle, find the `DateTrigger`(s), and use `datetime.datetime.__reduce_ex__()` to obtain a new bytestring to overwrite the pickled `datetime.datetime` with. Make sure to also update the `next_run_time` if you do this!)
   - If there are jobs that aren't scheduled that should be, you should schedule them (via APScheduler in a Python REPL, unless you want to construct a valid serialised job pickle yourself!), then **restart the backend**. If you don't restart the backend after adding a new job, it will likely be run very late (if at all!), because APScheduler sleeps for long periods between jobs, and unless it knows about the new job, it won't wake up to run it on time.
-- Disable development mode.
-- Re-enable emails.
+- Disable development mode – change `DEVELOPER=true` to `DEVELOPER=false` (or just `git checkout testing/docker-compose.yaml`).
+- Re-enable emails – switch the backend config file back to the real mail server instead of `mailserver`, and remove the `mailserver` stanza from `testing/docker-compose.yaml` (or just `git checkout testing/docker-compose.yaml`).
 
 If you want to send out emails, it's likely to be easier to do this by using a mail client, but it is possible to use a Python REPL to emulate the emails sent out by the system – see the code used to send emails, in the scheduled jobs and elsewhere.
